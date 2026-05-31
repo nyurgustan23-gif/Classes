@@ -1,3 +1,21 @@
+def get_aver_grade(person):
+        all_grades = [
+            grade 
+            for grades_list in person.grades.values() 
+            for grade in grades_list
+            ]
+        return sum(all_grades) / len(all_grades) if person.grades else 0.0
+
+def aver_of_course(persons_list, course):
+        grades_sum = 0
+        grades_count = 0
+        for person in persons_list:
+            if course in person.grades:
+                grades_sum += sum(person.grades[course])
+                grades_count += len(person.grades[course])
+        return round(grades_sum / grades_count, 1)
+
+
 class Student:
 
     def __init__(self, name, surname, gender):
@@ -20,21 +38,14 @@ class Student:
             else:
                 lecturer.grades[course] = [grade]
         else:
-            return 'Ошибка'
+            return print('Ошибка')
         
-    def get_aver_grade(self):
-        all_grades = [
-            grade 
-            for grades_list in self.grades.values() 
-            for grade in grades_list
-            ]
-        return sum(all_grades) / len(all_grades) if self.grades else 0.0
     
     def __str__(self):
         return (
             f'Имя: {self.name}\n'
             f'Фамилия: {self.surname}\n'
-            f'Средняя оценка за домашние задания: {self.get_aver_grade()}\n'
+            f'Средняя оценка за домашние задания: {get_aver_grade(self)}\n'
             f'Курсы в процессе изучения: {', '.join(self.courses_in_progress)}\n'
             f'Завершенные курсы: {', '.join(self.finished_courses)}'
         )
@@ -57,14 +68,6 @@ class Student:
     def __ge__(self, other):
         return self.get_aver_grade() >= other.get_aver_grade()
     
-    def aver_of_course(students_list, course):
-        grades_sum = 0
-        grades_count = 0
-        for student in students_list:
-            if course in student.grades:
-                grades_sum += sum(student.grades[course])
-                grades_count += len(student.grades[course])
-        return round(grades_sum / grades_count, 1)
 
 class Mentor:
 
@@ -85,15 +88,7 @@ class Mentor:
             else:
                 student.grades[course] = [grade]
         else:
-            return 'Ошибка'
-        
-    def get_aver_grade(self):
-        all_grades = [
-            grade 
-            for grades_list in self.grades.values() 
-            for grade in grades_list
-            ]
-        return round(sum(all_grades) / len(all_grades), 1) if self.grades else 0.0
+            return print('Ошибка')
     
 
 class Lecturer(Mentor):
@@ -106,7 +101,7 @@ class Lecturer(Mentor):
         return (
             f'Имя: {self.name}\n'
             f'Фамилия: {self.surname}\n'
-            f'Средняя оценка за лекции: {self.get_aver_grade()}'
+            f'Средняя оценка за лекции: {get_aver_grade(self)}'
         )
     
     def __gt__(self, other):
@@ -126,15 +121,6 @@ class Lecturer(Mentor):
     
     def __ge__(self, other):
         return self.get_aver_grade() >= other.get_aver_grade()
-    
-    def aver_of_course(lecturers_list, course):
-        grades_sum = 0
-        grades_count = 0
-        for lecture in lecturers_list:
-            if course in lecturer.grades:
-                grades_sum += sum(lecturer.grades[course])
-                grades_count += len(lecturer.grades[course])
-        return round(grades_sum / grades_count, 1)
     
 
 class Reviewer(Mentor):
@@ -186,7 +172,10 @@ print(rev_man)
 print(rev_man2)
 
 stl = [student, student2]
-print(Student.aver_of_course(stl, 'Python'))
+print(aver_of_course(stl, 'Python'))
 
 lecl = [lecturer, lecturer2]
-print(Lecturer.aver_of_course(lecl, 'Python'))
+print(aver_of_course(lecl, 'Python'))
+
+lecturer.rate_hw(student, 'Python', 10)
+lecturer2.rate_hw(student, 'Python', 10)
