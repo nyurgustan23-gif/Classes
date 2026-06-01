@@ -180,5 +180,5 @@ lecl = [lecturer, lecturer2]
 print(aver_of_course(lecl, 'Python'))
 
 lecturer.rate_hw(student, 'Python', 10) # Оценивает не Reviewer
-rev_man.rate_hw(student, 'Git', 10) # Нет соотвветсвующего предмета у Reviewer
+rev_man2.rate_hw(student, 'Python', 10) # Нет соотвветсвующего предмета у Reviewer
 rev_man2.rate_hw(student, 'Git', 10) # Нет соответствующего предмета у Student
