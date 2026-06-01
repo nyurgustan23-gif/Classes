@@ -164,6 +164,8 @@ lecturer2.courses_attached += ['Git']
 student.rate_lecture(lecturer, 'Python', 10)
 student2.rate_lecture(lecturer, 'Python', 10)
 
+student.courses_in_progress.remove('Git')
+
 print(student)
 print(student2)
 print(lecturer)
@@ -177,5 +179,6 @@ print(aver_of_course(stl, 'Python'))
 lecl = [lecturer, lecturer2]
 print(aver_of_course(lecl, 'Python'))
 
-lecturer.rate_hw(student, 'Python', 10)
-lecturer2.rate_hw(student, 'Python', 10)
+lecturer.rate_hw(student, 'Python', 10) # Оценивает не Reviewer
+rev_man.rate_hw(student, 'Git', 10) # Нет соотвветсвующего предмета у Reviewer
+rev_man2.rate_hw(student, 'Git', 10) # Нет соответствующего предмета у Student
